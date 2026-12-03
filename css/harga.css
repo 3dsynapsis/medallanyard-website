@@ -77,6 +77,8 @@
   border-radius: 999px; background: rgba(247, 241, 227, .06);
   border: 1px solid rgba(247, 241, 227, .15);
 }
+.kk-segmen-3 { grid-template-columns: repeat(3, 1fr); }
+.kk-segmen-3 span { padding: 0 8px; }
 .kk-segmen label { position: relative; cursor: pointer; }
 .kk-segmen span {
   display: grid; place-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px;

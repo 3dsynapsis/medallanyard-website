@@ -14,9 +14,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Hanken+Grotesk:ital,wght@0,400..800;1,400..600&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#081f16">
-<link rel="stylesheet" href="css/style.css?v=2610051541">
-<link rel="stylesheet" href="css/gerak.css?v=2610051541">
-<link rel="stylesheet" href="css/harga.css?v=2610051541">
+<link rel="stylesheet" href="css/style.css?v=2612031056">
+<link rel="stylesheet" href="css/gerak.css?v=2612031056">
+<link rel="stylesheet" href="css/harga.css?v=2612031056">
 <!-- Julat harga untuk hasil carian Google & enjin AI. lowPrice = Acrylic 1 muka
      @1,000 pcs, highPrice = Kayu 2 muka @50 pcs (medal sahaja, tanpa lanyard).
      Ubah harga dlm js/harga.js → ubah dua angka ini juga. -->
@@ -485,16 +485,15 @@
           </div>
         </div>
 
-        <div class="kk-kump">
-          <label class="kk-suis">
-            <input type="checkbox" id="kk-lanyard" role="switch" checked>
-            <span class="kk-suis-trek" aria-hidden="true"></span>
-            <span class="kk-suis-teks">
-              <strong>Lanyard custom</strong>
-              <small>+RM4.00/pcs sebelum diskaun</small>
-            </span>
-          </label>
-        </div>
+        <fieldset class="kk-kump">
+          <legend class="kk-tajuk"><span class="kk-no" aria-hidden="true">4</span> Lanyard custom</legend>
+          <div class="kk-segmen kk-segmen-3">
+            <label><input type="radio" name="lanyard" value="0"><span>Tiada</span></label>
+            <label><input type="radio" name="lanyard" value="1"><span>1 muka</span></label>
+            <label><input type="radio" name="lanyard" value="2" checked><span>2 muka</span></label>
+          </div>
+          <p class="kk-bantu">Sebelum diskaun: 1 muka +RM3.00/pcs, 2 muka +RM4.00/pcs.</p>
+        </fieldset>
 
         <!-- Telefon sahaja: panel hasil jatuh ke bawah kawalan, jadi tanpa jalur
              ni pelawat tukar kuantiti tapi tak nampak harga berubah. Salinan
@@ -527,7 +526,7 @@
           </ol>
         </div>
         <div class="kk-cadang" id="kk-cadang" hidden></div>
-        <a class="btn btn-wa kk-cta" id="kk-cta" href="https://wa.me/60182327747?text=Hai%2C%20saya%20nak%20sahkan%20sebut%20harga%20medal%3A%0A%E2%80%A2%20Medal%20Acrylic%201%20muka%0A%E2%80%A2%20Lanyard%20custom%3A%20Ya%0A%E2%80%A2%20Kuantiti%3A%20100%20pcs%0AAnggaran%20di%20laman%3A%20RM11.65%2Fpcs%0A%0ABoleh%20bantu%20sahkan%3F" target="_blank" rel="noopener">
+        <a class="btn btn-wa kk-cta" id="kk-cta" href="https://wa.me/60182327747?text=Hai%2C%20saya%20nak%20sahkan%20sebut%20harga%20medal%3A%0A%E2%80%A2%20Medal%20Acrylic%201%20muka%0A%E2%80%A2%20Lanyard%20custom%3A%202%20muka%0A%E2%80%A2%20Kuantiti%3A%20100%20pcs%0AAnggaran%20di%20laman%3A%20RM11.65%2Fpcs%0A%0ABoleh%20bantu%20sahkan%3F" target="_blank" rel="noopener">
           <svg class="ikon-wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.4A10 10 0 1 0 12 2Zm5.5 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.2.8 1.3 1.7 2.1 3 2.8.3.2.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.2.6.4 0 .1 0 .7-.2 1.5Z"/></svg>
           Sahkan harga di WhatsApp
         </a>
@@ -641,10 +640,10 @@
 
 <!-- Motion (pustaka vanilla oleh pembuat Framer Motion) — versi dikunci -->
 <script src="https://cdn.jsdelivr.net/npm/motion@13.4.0/dist/motion.js" defer></script>
-<script src="js/main.js?v=2610051541" defer></script>
-<script src="js/gerak.js?v=2610051541" defer></script>
-<script src="js/harga.js?v=2610051541" defer></script>
-<script src="js/jejak.js?v=2610051541"></script>
-<script src="js/sumber.js?v=2610051541"></script>
+<script src="js/main.js?v=2612031056" defer></script>
+<script src="js/gerak.js?v=2612031056" defer></script>
+<script src="js/harga.js?v=2612031056" defer></script>
+<script src="js/jejak.js?v=2612031056"></script>
+<script src="js/sumber.js?v=2612031056"></script>
 </body>
 </html>

@@ -16,7 +16,7 @@
   var HARGA = {
     acrylic: { 1: 10.56, 2: 12.00 },
     kayu:    { 1: 11.00, 2: 13.00 },
-    lanyard: 4.00
+    lanyard: { 0: 0, 1: 3.00, 2: 4.00 }   // muka lanyard: tiada / 1 / 2 (Boss 03/12/2026)
   };
   // [kuantiti minimum, % diskaun]
   var TIER = [[50, 0], [100, 20], [200, 23], [300, 25], [500, 27], [1000, 30]];
@@ -26,6 +26,8 @@
 
   var akar = document.getElementById('kalkulator');
   if (!akar) return;
+  // HTML lama dlm cache (suis on/off, tiada pilihan muka): jangan kira salah — biar angka HTML lama.
+  if (!akar.querySelector('input[name="lanyard"]')) return;
 
   function $(id) { return document.getElementById(id); }
   function bulat(x) { return Math.round(x * 100) / 100; }
@@ -44,9 +46,9 @@
   function kira(material, muka, q, lanyard) {
     var d = diskaunUntuk(q);
     var medal = lepasDiskaun(HARGA[material][muka], d);
-    var lan = lanyard ? lepasDiskaun(HARGA.lanyard, d) : 0;
+    var lan = lepasDiskaun(HARGA.lanyard[lanyard] || 0, d);
     var seunit = bulat(medal + lan);
-    var asas = bulat(HARGA[material][muka] + (lanyard ? HARGA.lanyard : 0));
+    var asas = bulat(HARGA[material][muka] + (HARGA.lanyard[lanyard] || 0));
     // `jumlah` hanya utk banding tier dlm cadangan() — JANGAN dipapar
     // (Boss 29/09/2026: angka RM3,000++ buat customer rasa mahal).
     return {
@@ -58,7 +60,6 @@
   /* ── Elemen ── */
   var borang = akar.querySelector('.kk-kawalan');
   var inQty = $('kk-qty');
-  var inLan = $('kk-lanyard');
   var bantu = $('kk-qty-bantu');
   var chip = akar.querySelectorAll('.kk-tangga button');   // pemilih kuantiti pantas
   var nod = akar.querySelectorAll('.kk-tangga li');
@@ -158,7 +159,7 @@
   function teksWA(material, muka, q, lanyard, h) {
     return 'Hai, saya nak sahkan sebut harga medal:\n' +
       '• Medal ' + NAMA[material] + ' ' + muka + ' muka\n' +
-      '• Lanyard custom: ' + (lanyard ? 'Ya' : 'Tidak') + '\n' +
+      '• Lanyard custom: ' + (lanyard ? lanyard + ' muka' : 'Tidak') + '\n' +
       '• Kuantiti: ' + pcs(q) + ' pcs\n' +
       'Anggaran di laman: RM' + rm(h.seunit) + '/pcs\n\n' +
       'Boleh bantu sahkan?';
@@ -168,7 +169,7 @@
   var diskaunLepas = null, tundaStatus = null;
   function render(awal) {
     var material = pilihan('material'), muka = pilihan('muka');
-    var lanyard = inLan.checked;
+    var lanyard = Number(pilihan('lanyard') || 0);
     var mentah = qtyMentah();
     var q = Math.min(Math.max(mentah, MIN), MAX);
     var kurang = mentah < MIN;
